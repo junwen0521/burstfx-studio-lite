@@ -1,38 +1,39 @@
-name: Deploy BurstFX Studio Lite to GitHub Pages
+name: Build binary assets
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'assets-b64/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: build-binary-assets
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Rebuild binary assets from base64 sources
+      - name: Decode og-image.png and demo.gif from base64 sources
         run: |
           base64 -d assets-b64/og-image.png.b64 > og-image.png
           base64 -d assets-b64/demo.gif.b64 > demo.gif
-          rm -rf assets-b64
-          ls -la
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          ls -la og-image.png demo.gif
+          sha256sum og-image.png demo.gif
+      - name: Commit decoded binaries if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og-image.png demo.gif
+          if git diff --cached --quiet; then
+            echo "Binary assets already up to date"
+          else
+            git commit -m "Build og-image.png and demo.gif from base64 sources [skip ci]"
+            git push origin HEAD:main
+          fi
