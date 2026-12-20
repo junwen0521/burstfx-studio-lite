@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 2D VFX Sprite Sheet Generator — BurstFX Studio Lite (Pixel Art Explosions, Unity &amp; Godot 4)</title>
+  <meta name="description" content="Free online 2D VFX sprite sheet generator that runs in your browser. Make pixel art explosions, hit sparks, healing auras and coin pickups, preview them live, and download a PNG sprite sheet. Upgrade to Pro for 256px HD, normal maps, and Unity, Godot 4 SpriteFrames and Unreal export." />
+  <meta name="keywords" content="free 2d vfx sprite sheet generator, pixel art explosion generator, unity 2d particle sprite sheet, godot 4 spriteframes generator, sprite sheet maker, particle sprite sheet, 2d game vfx" />
+  <meta name="author" content="Zhang Jun Wen" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://junwen0521.github.io/burstfx-studio-lite/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BurstFX Studio Lite" />
+  <meta property="og:title" content="BurstFX Studio Lite — Free 2D VFX Sprite Sheet Generator" />
+  <meta property="og:description" content="Free browser tool for pixel art explosions, hit sparks and looping auras. Live preview and free PNG sprite-sheet export. Pro adds 256px HD, normal maps and Unity / Godot 4 / Unreal export." />
+  <meta property="og:image" content="https://junwen0521.github.io/burstfx-studio-lite/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://junwen0521.github.io/burstfx-studio-lite/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BurstFX Studio Lite — Free 2D VFX Sprite Sheet Generator" />
+  <meta name="twitter:description" content="Free online 2D VFX and pixel art explosion sprite sheet generator. Live preview, free PNG export, Pro engine exports for Unity, Godot 4 and Unreal." />
+  <meta name="twitter:image" content="https://junwen0521.github.io/burstfx-studio-lite/og-image.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff8a2b%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22white%22>✦</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BurstFX Studio Lite",
+    "url": "https://junwen0521.github.io/burstfx-studio-lite/",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Any (web browser)",
+    "description": "Free online 2D VFX sprite sheet generator for pixel art explosions, hit sparks and looping auras.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body class="lite">
+  <div class="promo-banner" id="promoBanner">
+    <span class="promo-text"><strong>BurstFX Studio Lite</strong> · Free browser edition — 4 presets &amp; PNG export up to 64px / 8 frames.</span>
+    <a class="promo-cta" id="bannerCta" href="https://wuyoung.gumroad.com/l/vzuip" target="_blank" rel="noopener">Get BurstFX Studio Pro ($5.99 one-time — 16 Presets, 256px HD, Normal Maps, Unity/Godot/Unreal Export)</a>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">✦</div>
+      <div>
+        <div class="brand-title">BurstFX Studio <span class="lite-tag">Lite</span> <span class="ver">Free Browser Edition</span></div>
+        <div class="brand-sub">Procedural 2D VFX &amp; Sprite-Sheet Generator • Unity / Godot 4 / Unreal</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <select id="presetSelect" class="select-compact" title="Select a built-in VFX preset"></select>
+      <button id="btnRandomSeed" class="btn" title="Randomize all layer seeds">🎲 Seed</button>
+      <span class="divider"></span>
+      <button id="btnExportPng" class="btn btn-primary" title="Download Sprite Sheet PNG (Lite: up to 64px, 8 frames)">⬇ PNG Sheet</button>
+      <button id="btnExportNormal" class="btn pro-btn" title="Normal Map Sheet PNG — Pro feature">Normal PNG <span class="pro-badge">Pro</span></button>
+      <button id="btnExportGodot" class="btn pro-btn" title="Godot 4 SpriteFrames .tres — Pro feature">Godot .tres <span class="pro-badge">Pro</span></button>
+      <button id="btnExportUnreal" class="btn pro-btn" title="Unreal Paper2D — Pro feature">Unreal P2D <span class="pro-badge">Pro</span></button>
+      <button id="btnExportUnity" class="btn pro-btn" title="Unity .burstfx.json preset — Pro feature">Unity JSON <span class="pro-badge">Pro</span></button>
+      <button id="btnExportGif" class="btn pro-btn" title="Animated GIF — Pro feature">GIF <span class="pro-badge">Pro</span></button>
+      <button id="btnExportZip" class="btn pro-btn" title="All-in-One Export Pack ZIP — Pro feature">Export All ZIP <span class="pro-badge">Pro</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar sidebar-left">
+      <section class="panel panel-layers">
+        <div class="panel-header">
+          <span>Layers</span>
+          <div class="btn-group">
+            <button id="btnLayerAdd" class="btn-xs" title="Add Layer">+ Add</button>
+            <button id="btnLayerDup" class="btn-xs" title="Duplicate Layer">Dup</button>
+            <button id="btnLayerUp" class="btn-xs" title="Move Layer Up">↑</button>
+            <button id="btnLayerDown" class="btn-xs" title="Move Layer Down">↓</button>
+            <button id="btnLayerDel" class="btn-xs btn-danger" title="Delete Layer">✕</button>
+          </div>
+        </div>
+        <div id="layerList" class="layer-list"></div>
+      </section>
+
+      <section class="panel panel-presets">
+        <div class="panel-header">
+          <span>Presets · 4 Free + 12 Pro</span>
+          <span class="badge">Lite</span>
+        </div>
+        <div id="presetGrid" class="preset-grid"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="viewport-bar">
+        <div class="seg-group" id="viewModeGroup">
+          <button class="seg active" data-view="anim">Animated</button>
+          <button class="seg" data-view="sheet">Sprite Sheet</button>
+          <button class="seg" data-view="split">Split View</button>
+        </div>
+        <div class="seg-group" id="channelGroup">
+          <button class="seg active" data-chan="diffuse">Diffuse</button>
+          <button class="seg pro-seg" data-chan="normal">Normal Map <span class="pro-badge">Pro</span></button>
+        </div>
+        <div class="seg-group" id="bgGroup">
+          <button class="seg active" data-bg="dark">Dark</button>
+          <button class="seg" data-bg="checker">Checker</button>
+          <button class="seg" data-bg="light">Light</button>
+        </div>
+        <div class="zoom-wrap">
+          <label for="zoomSelect">Zoom</label>
+          <select id="zoomSelect" class="select-compact">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="3" selected>3×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="canvasHost" class="canvas-host bg-dark">
+        <div id="animPane" class="pane">
+          <div class="pane-label">Live Playback</div>
+          <canvas id="animCanvas" width="64" height="64"></canvas>
+        </div>
+        <div id="sheetPane" class="pane hidden">
+          <div class="pane-label">Baked Sprite Sheet</div>
+          <canvas id="sheetCanvas" width="512" height="512"></canvas>
+        </div>
+      </div>
+
+      <div class="transport-bar">
+        <button id="btnPlayPause" class="btn btn-sm">⏸ Pause</button>
+        <button id="btnPrevFrame" class="btn btn-sm" title="Previous Frame">◀</button>
+        <button id="btnNextFrame" class="btn btn-sm" title="Next Frame">▶</button>
+        <input id="frameScrubber" type="range" min="0" max="7" value="0" class="scrubber" />
+        <span id="frameReadout" class="readout">Frame 01 / 08</span>
+        <span id="sheetInfo" class="sheet-info">—</span>
+      </div>
+      <div id="statusBar" class="status-bar">Ready — free Lite edition. Everything renders locally in your browser.</div>
+    </section>
+
+    <aside class="sidebar sidebar-right">
+      <div class="tabs">
+        <button class="tab active" data-tab="layer">Layer</button>
+        <button class="tab" data-tab="sheet">Sheet</button>
+        <button class="tab" data-tab="post">Pixel &amp; Normal</button>
+      </div>
+
+      <div id="tab-layer" class="inspector-body"></div>
+      <div id="tab-sheet" class="inspector-body hidden"></div>
+      <div id="tab-post" class="inspector-body hidden"></div>
+    </aside>
+  </main>
+
+  <section class="seo-section" id="about">
+    <div class="seo-grid">
+      <div class="seo-copy">
+        <h1>Free 2D VFX Sprite Sheet Generator</h1>
+        <p><strong>BurstFX Studio Lite</strong> is a free online <em>2D VFX sprite sheet generator</em>. Pick a preset, tweak the particle layers, watch the live animation, and download a transparent PNG sprite sheet for your game — no install, no sign-up, and nothing is uploaded.</p>
+        <h2>Pixel art explosion generator &amp; hit effects</h2>
+        <p>Use the <em>Pixel Hit Spark</em> and <em>Coin Collect</em> presets for crisp pixel-art effects, or start from <em>Fireball Explosion</em> and <em>Healing Aura Loop</em> and turn on pixelation, color quantization and pixel outlines in the <em>Pixel &amp; Normal</em> tab.</p>
+        <h2>Unity 2D particle sprite sheet &amp; Godot 4 SpriteFrames generator</h2>
+        <p>The free Lite edition exports PNG sprite sheets up to 64×64 px per frame and 8 frames. <strong>BurstFX Studio Pro</strong> adds 128/256px HD frames, 16–32 frame clips, normal-map sheet baking, a ready-to-use Godot 4 <code>SpriteFrames</code> <code>.tres</code>, an Unreal Paper2D atlas, Unity <code>.burstfx.json</code> presets, the All-in-One ZIP, and a Unity Editor package (2022.3 LTS+) that bakes, auto-slices and creates an <code>AnimationClip</code> in one click.</p>
+        <p><a class="promo-cta" id="seoCta" href="https://wuyoung.gumroad.com/l/vzuip" target="_blank" rel="noopener">Get BurstFX Studio Pro ($5.99 one-time — 16 Presets, 256px HD, Normal Maps, Unity/Godot/Unreal Export)</a></p>
+      </div>
+      <figure class="seo-demo">
+        <img src="demo.gif" width="800" height="450" alt="BurstFX Studio demo: fireball explosion, sword slash, arcane portal and pixel hit spark sprite sheets" loading="lazy" />
+        <figcaption>BurstFX Studio — procedural 2D VFX sprite sheets</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="more-tools">
+      <span class="more-title">More Indie Dev Tools:</span>
+      <a href="https://wuyoung.gumroad.com/l/mywqtl" target="_blank" rel="noopener">RetroCrunch — PSX Texture &amp; Normal Cruncher ($3.99)</a>
+      <span class="sep">·</span>
+      <a href="https://junwen0521.github.io/retrocrunch-lite/" target="_blank" rel="noopener">RetroCrunch Lite (free)</a>
+      <span class="sep">·</span>
+      <a href="https://wuyoung.gumroad.com/l/dnijz" target="_blank" rel="noopener">Creator Looks Free 10-LUT Pack ($0+)</a>
+    </div>
+    <div class="copyright">Copyright (c) 2026 Zhang Jun Wen · <a href="https://github.com/junwen0521/burstfx-studio-lite" target="_blank" rel="noopener">Source on GitHub</a></div>
+  </footer>
+
+  <div id="proModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal">
+      <button id="proModalClose" class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-kicker">BurstFX Studio Pro</div>
+      <h2 id="proModalTitle">Unlock this Pro feature</h2>
+      <p id="proModalReason" class="modal-reason"></p>
+      <ul class="modal-list">
+        <li>All 16 pro presets + full multi-layer editing</li>
+        <li>128px &amp; 256px HD frames, 12–32 frame clips</li>
+        <li>Normal-map sprite-sheet bake for 2D lighting</li>
+        <li>Godot 4 <code>SpriteFrames</code> .tres, Unreal Paper2D, Unity .burstfx.json</li>
+        <li>All-in-One ZIP, animated GIF, offline desktop app</li>
+        <li>Unity Editor package: one-click Bake + Auto-Slice + AnimationClip</li>
+      </ul>
+      <a id="proModalCta" class="promo-cta modal-cta" href="https://wuyoung.gumroad.com/l/vzuip" target="_blank" rel="noopener">Get BurstFX Studio Pro ($5.99 one-time — 16 Presets, 256px HD, Normal Maps, Unity/Godot/Unreal Export)</a>
+      <button id="proModalDismiss" class="btn modal-dismiss">Continue with Lite</button>
+    </div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="presets.js"></script>
+  <script src="lite.js"></script>
+</body>
+</html>
