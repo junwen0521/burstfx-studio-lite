@@ -28,16 +28,9 @@ jobs:
           base64 -d assets-b64/demo.gif.b64 > demo.gif
           rm -rf assets-b64
           ls -la
-      - name: Enable GitHub Pages (Actions source) if not enabled
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
-            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow || gh api -X PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow || true
-          else
-            gh api -X PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow || true
-          fi
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
